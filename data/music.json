@@ -2,11 +2,11 @@
   "tracks": [
     {
       "id": "everytime",
-      "title": "Everytime",
+      "title": "Everytime · 试听",
       "artist": "宋雨琦 (YUQI) & MINNIE",
       "cover": "/images/music/everytime.svg",
       "source": "local",
-      "src": "/music/everytime.mp3",
+      "src": "/music/everytime-preview.mp3",
       "lrc": "/music/everytime.lrc",
       "external": "https://y.qq.com/n/ryqq/search?w=Everytime%20%E5%AE%8B%E9%9B%A8%E7%90%A6%20MINNIE",
       "externalLabel": "去 QQ 音乐听完整版"
@@ -18,16 +18,6 @@
       "cover": "/images/music/mono.svg",
       "source": "local",
       "src": "/music/mono.mp3",
-      "external": "https://y.qq.com/n/ryqq/search?w=Mono%20%28G%29I-DLE",
-      "externalLabel": "去 QQ 音乐听完整版"
-    },
-    {
-      "id": "mono-full",
-      "title": "Mono (Feat. Skaiwater)",
-      "artist": "(G)I-DLE",
-      "cover": "/images/music/mono.svg",
-      "source": "local",
-      "src": "/music/mono-full.mp3",
       "external": "https://y.qq.com/n/ryqq/search?w=Mono%20%28G%29I-DLE",
       "externalLabel": "去 QQ 音乐听完整版"
     },

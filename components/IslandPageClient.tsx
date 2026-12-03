@@ -142,6 +142,25 @@ export default function IslandPageClient() {
           {/* 专属小岛装修 */}
           <IslandStudio key={me.login} seed={me.login} />
 
+          {/* 星海垂钓入口 */}
+          <motion.section
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="glass mt-6 rounded-3xl p-5 text-center"
+          >
+            <p className="text-[10px] tracking-[0.4em] text-aurora">STAR SEA · ANGLING</p>
+            <p className="mt-2 text-sm leading-6 text-moon">
+              星海退潮时，把鱼竿抛进夜色里。钓到的星鱼会住进你的图鉴。
+            </p>
+            <Link
+              href="/star-sea"
+              className="mt-4 inline-block rounded-full bg-aurora px-6 py-2 text-sm font-semibold text-void shadow-[0_0_24px_-8px_rgba(142,162,255,0.8)] transition hover:brightness-110"
+            >
+              ✦ 去星海垂钓
+            </Link>
+          </motion.section>
+
           {/* 我赞过的 */}
           <section className="mt-8">
             <h2 className="mb-3 text-sm font-semibold tracking-widest text-star">✦ 我赞过的</h2>

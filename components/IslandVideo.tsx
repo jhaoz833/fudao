@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react-hooks/set-state-in-effect -- 视频自动播放能力需要在客户端挂载后探测 */
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";

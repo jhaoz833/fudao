@@ -19,6 +19,16 @@ export default function LoginPanel({ onDone }: { onDone?: () => void }) {
   const [manualBusy, setManualBusy] = useState(false);
   const [manualError, setManualError] = useState("");
 
+  useEffect(() => {
+    if (!session) return;
+    const stop = pollDeviceLogin(session, () => {
+      setSession(null);
+      onDone?.();
+    });
+    return stop;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.deviceCode]);
+
   if (!authReady()) {
     return (
       <p className="text-xs text-moon/70">
@@ -40,16 +50,6 @@ export default function LoginPanel({ onDone }: { onDone?: () => void }) {
       setBusy(false);
     }
   };
-
-  useEffect(() => {
-    if (!session) return;
-    const stop = pollDeviceLogin(session, () => {
-      setSession(null);
-      onDone?.();
-    });
-    return stop;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.deviceCode]);
 
   if (session) {
     return (

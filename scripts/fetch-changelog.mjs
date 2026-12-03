@@ -2,8 +2,13 @@
 // 每次推送新更新 → Actions 构建时运行本脚本 → 公告自动追加并标明日期。
 // 规则：手写公告（changelog.json）覆盖的日期跳过；已收录过的提交信息不重复。
 import { writeFileSync, readFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const REPO = "jhaoz833/jhaoz833.github.io";
+const site = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "site.config.json"), "utf8")
+);
+const REPO = `${site.repo.owner}/${site.repo.name}`;
 const OUT = new URL("../data/auto-changelog.json", import.meta.url);
 const MANUAL = new URL("../data/changelog.json", import.meta.url);
 

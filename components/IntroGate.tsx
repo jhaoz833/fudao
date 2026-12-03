@@ -1,6 +1,7 @@
 "use client";
+/* eslint-disable react-hooks/set-state-in-effect -- 入场动画只在客户端会话状态确定后显示 */
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 // 上线入场动画：星光汇聚 → 站名浮现 → 淡出进入全站。
@@ -8,15 +9,21 @@ import { AnimatePresence, motion } from "motion/react";
 export default function IntroGate() {
   const [show, setShow] = useState(false);
 
+  const dismiss = useCallback(() => {
+    setShow(false);
+    try {
+      window.sessionStorage.setItem("fudao-intro", "1");
+    } catch {}
+  }, []);
+
   useEffect(() => {
     const played = window.sessionStorage.getItem("fudao-intro");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (played || reduced) return;
-    window.sessionStorage.setItem("fudao-intro", "1");
     setShow(true);
-    const t = setTimeout(() => setShow(false), 4600);
-    return () => clearTimeout(t);
-  }, []);
+    const t = window.setTimeout(dismiss, 4600);
+    return () => window.clearTimeout(t);
+  }, [dismiss]);
 
   return (
     <AnimatePresence>
@@ -24,7 +31,7 @@ export default function IntroGate() {
         <motion.div
           key="intro"
           className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-void"
-          onClick={() => setShow(false)}
+          onClick={dismiss}
           exit={{ opacity: 0, filter: "blur(8px)" }}
           transition={{ duration: 0.7, ease: "easeInOut" }}
         >
@@ -76,14 +83,16 @@ export default function IntroGate() {
           >
             FLOATING ISLAND
           </motion.p>
-          <motion.span
-            className="absolute bottom-12 text-xs tracking-widest text-moon/60"
+          <motion.button
+            type="button"
+            onClick={dismiss}
+            className="absolute bottom-12 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-xs tracking-widest text-moon/80 backdrop-blur-md transition hover:border-aurora/40 hover:bg-aurora/10 hover:text-star"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 2.4, duration: 0.6 }}
           >
-            点击任意处进入 ✦
-          </motion.span>
+            进入浮岛 <span aria-hidden>→</span>
+          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>

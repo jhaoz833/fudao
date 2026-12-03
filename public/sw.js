@@ -1,5 +1,5 @@
 /* 浮岛 Service Worker：静态资源缓存优先，页面网络优先 + 离线回退 */
-const VERSION = "fudao-v2";
+const VERSION = "fudao-v3";
 const CORE = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -21,7 +21,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return; // giscus / GitHub API 不缓存
+  if (url.origin !== location.origin) return; // GitHub API / 外部资源不缓存
 
   // 页面导航：网络优先，失败回退缓存（离线开壳）
   if (req.mode === "navigate") {

@@ -9,11 +9,10 @@ import MusicPlayer from "@/components/MusicPlayer";
 import FollowIsland from "@/components/FollowIsland";
 import MeteorWish from "@/components/MeteorWish";
 import PWA from "@/components/PWA";
-
-const SITE = "https://jhaoz833.github.io";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "浮岛 · Floating Island",
     template: "%s · 浮岛",
@@ -39,7 +38,10 @@ export const metadata: Metadata = {
     description: "漂浮在星海里的个人小岛——点亮动态、留下评论、装修你的专属小岛。",
     images: ["/images/invite-cover.jpg"],
   },
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

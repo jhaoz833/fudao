@@ -25,12 +25,13 @@ GitHub 账号登陆上岛，每个岛民都有一座**可以装修的专属小�
 
 | 功能 | 说明 |
 |---|---|
-| 📝 图文动态 | 朋友圈式卡片流，发布器双模式（动态/入藏作品），每条动态带入场动画 |
-| 🖼 宝库 | 作品策展展示：巡展区、观展灯箱、献星致敬 |
+| 📝 图文动态 | 朋友圈式卡片流，支持搜索、标签与年份筛选，每条动态可永久链接 |
+| 🖼 宝库 | 作品策展展示：巡展区、观展灯箱、献星致敬，每件藏品可永久链接 |
 | 🏝 专属小岛 | GitHub 登陆后装修你的小岛，开启跟随让它漂进动态页陪你聊天 |
+| 🎣 星海垂钓 | 抛竿、收线、星鱼图鉴与鱼竿成长，夜钓与流星雨会带来稀有鱼 |
 | 🎵 音乐灯牌 | 内置播放器 + 伴唱模式：搜一首正在听的歌，浮岛实时逐句滚动歌词 |
 | 📲 PWA | 可安装到手机桌面与电脑，离线也能开壳听歌 |
-| 💬 评论与点赞 | giscus（GitHub Discussions）驱动，点赞时小岛会欢呼 |
+| 💬 评论与点赞 | GitHub Discussions 驱动，点赞时小岛会欢呼 |
 
 <img src="docs/screenshots/treasury.png" width="820" alt="宝库页"/>
 
@@ -63,7 +64,7 @@ GitHub 账号登陆上岛，每个岛民都有一座**可以装修的专属小�
 ## 🛠 技术栈
 
 Next.js 16（静态导出）· TypeScript · Tailwind CSS 4 · Motion（Framer Motion）·
-Canvas 星空渲染 · giscus 评论 · LRCLIB 开放歌词库 · GitHub Pages + Actions 自动部署
+Canvas 星空渲染 · GitHub Discussions 评论 · LRCLIB 开放歌词库 · RSS · GitHub Pages + Actions 自动部署
 
 ## 🚀 本地开发
 
@@ -72,13 +73,18 @@ git clone https://github.com/jhaoz833/fudao.git
 cd fudao
 npm install
 npm run dev      # http://localhost:3000
+npm run typecheck
 npm run build    # 静态导出到 out/
 ```
+
+站点域名、GitHub 仓库、Discussions 分类与在线人数 Worker 地址统一维护在
+`site.config.json`，前端与构建脚本共用同一份配置。
 
 **资源再生成**（全部脚本化，零外部素材依赖）：
 
 ```bash
 node scripts/make-placeholders.mjs    # 作品占位图 / 头像
+node scripts/optimize-images.mjs      # 作品图 / 动态图批量转 WebP
 python scripts/make-demo-track.py     # 氛围占位曲 + 歌词 + 封面
 python scripts/make-intro-video.py    # 首页浮岛介绍短片
 python scripts/make-icons.py          # PWA 图标组
@@ -87,12 +93,13 @@ python scripts/make-icons.py          # PWA 图标组
 ## 📂 目录速览
 
 ```
-app/            页面（首页 / 动态 / 宝库 / 岛屿 / 关于 / 发布器）
+app/            页面（首页 / 动态 / 宝库 / 岛屿 / 关于 / 发布器 / 详情页）
 components/     星空画布 · 播放器 · 小岛 · 发布器 …
 data/           动态 / 作品 / 音乐 / 公告（JSON）
 lib/            登录 · 事件总线 · 歌词解析 · 安装状态
 public/music    音频与 .lrc 歌词
 scripts/        全部资源生成与构建脚本
+site.config.json 站点域名 / 仓库 / Discussions / Worker 配置
 ```
 
 ## ⚖️ 内容与许可

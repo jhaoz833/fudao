@@ -1,10 +1,12 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- 动态图片支持本地与任意外链，使用原生 img 保持静态导出兼容 */
 
 import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import type { Post, PostComment, PostThread } from "@/lib/types";
-import { GISCUS } from "@/lib/giscus";
+import { REPO_FULL } from "@/lib/site";
 import {
   authReady,
   getAuthServerSnapshot,
@@ -25,7 +27,44 @@ import {
   resolveAnimation,
   textCharVariants,
 } from "@/lib/animations";
-import Comments from "@/components/Comments";
+
+function PostImages({ images, alt }: { images: string[]; alt: string }) {
+  if (images.length === 0) return null;
+  const visible = images.slice(0, 3);
+
+  if (visible.length === 1) {
+    return (
+      <div className="relative">
+        
+        <img
+          src={visible[0]}
+          alt={alt}
+          className="h-52 w-full object-cover sm:h-64"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-mist/55 via-transparent to-transparent" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-2 gap-0.5 bg-white/5">
+      {visible.map((src, index) => (
+        <div
+          key={`${src}-${index}`}
+          className={`relative overflow-hidden ${index === 0 && visible.length > 2 ? "col-span-2 h-52 sm:h-64" : "h-36 sm:h-44"}`}
+        >
+          
+          <img
+            src={src}
+            alt={`${alt} · 图片 ${index + 1}`}
+            loading={index === 0 ? "eager" : "lazy"}
+            className="h-full w-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function PostCard({
   post,
@@ -44,13 +83,14 @@ export default function PostCard({
   const [extra, setExtra] = useState<PostComment[]>([]);
   const [likeError, setLikeError] = useState("");
   const auth = useSyncExternalStore(subscribeAuth, getAuthSnapshot, getAuthServerSnapshot);
+  const router = useRouter();
   const loggedIn = authReady() && Boolean(auth.token);
 
   // 真实点赞数 = 数据基线 + 讨论帖表情数（每小时同步）+ 本次会话的即时变化
   const likeCount = post.likes + (thread?.likes ?? 0) + likeDelta;
   const likeUrl = thread
-    ? `https://github.com/${GISCUS.repo}/discussions/${thread.number}`
-    : `https://github.com/${GISCUS.repo}/discussions`;
+    ? `https://github.com/${REPO_FULL}/discussions/${thread.number}`
+    : `https://github.com/${REPO_FULL}/discussions`;
 
   // 待同步队列补交：网络恢复后每次打开页面自动重试
   useEffect(() => {
@@ -97,7 +137,7 @@ export default function PostCard({
       return;
     }
     if (!auth.token) {
-      window.location.href = "/island";
+      router.push("/island");
       return;
     }
     if (likeBusy) return;
@@ -185,23 +225,12 @@ export default function PostCard({
       viewport={{ once: true, margin: "-60px" }}
     >
       <div className="glass card-glow float-isle overflow-hidden rounded-2xl">
-      {post.images.length > 0 && (
-        <div className="relative">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={post.images[0]}
-            alt=""
-            className="h-52 w-full object-cover sm:h-64"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-mist/80 via-transparent to-transparent" />
-        </div>
-      )}
+      <PostImages images={post.images} alt={post.text.slice(0, 40) || "动态配图"} />
 
       <div className="p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm">
             {post.authorAvatar ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={post.authorAvatar}
                 alt=""
@@ -213,7 +242,13 @@ export default function PostCard({
               </span>
             )}
             <span className="text-star/90">{post.author}</span>
-            <span className="text-moon/70">· {post.createdAt}</span>
+            <Link
+              href={`/moments/${post.id}`}
+              title="打开这条动态的永久链接"
+              className="text-moon/70 transition hover:text-aurora hover:underline"
+            >
+              · {post.createdAt}
+            </Link>
           </div>
           <span
             className="shrink-0 rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-moon ring-1 ring-white/10"
@@ -235,22 +270,23 @@ export default function PostCard({
             ))}
           </motion.p>
         ) : (
-          <p className="mt-3 leading-relaxed text-star/90">{post.text}</p>
+          <p className="mt-3 whitespace-pre-wrap break-words leading-7 text-star/90">{post.text}</p>
         )}
 
-        <div className="mt-4 flex items-center justify-between">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5">
-            {post.tags.map((t) => (
-              <span key={t} className="rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-moon">
-                #{t}
+            {post.tags.map((tag) => (
+              <span key={tag} className="chip">
+                #{tag}
               </span>
             ))}
           </div>
-          <div className="flex items-center gap-4 text-sm text-moon">
+          <div className="flex items-center gap-1.5 text-xs text-moon">
             <button
+              type="button"
               onClick={onLike}
               disabled={likeBusy}
-              className="relative flex items-center gap-1.5 transition-colors hover:text-gold disabled:opacity-60"
+              className="relative flex items-center gap-1.5 rounded-full border border-white/8 bg-white/4 px-3 py-1.5 transition hover:border-gold/25 hover:bg-gold/8 hover:text-gold disabled:opacity-60"
               title={loggedIn ? "点亮 / 取消 ❤️" : "登陆后可一键点亮"}
               aria-label="点赞"
             >
@@ -277,15 +313,17 @@ export default function PostCard({
                   ))}
                 </motion.span>
               )}
-              <span>♡</span>
-              {likeCount}
+              <span className="text-sm">♡</span>
+              <span className="tabular-nums">{likeCount}</span>
             </button>
             <button
-              onClick={() => setOpen((v) => !v)}
-              className="flex items-center gap-1 transition-colors hover:text-aurora"
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              className="flex items-center gap-1.5 rounded-full border border-white/8 bg-white/4 px-3 py-1.5 transition hover:border-aurora/25 hover:bg-aurora/8 hover:text-aurora"
               aria-expanded={open}
             >
-              💬 {allComments.length || post.comments}
+              <span aria-hidden>💬</span>
+              <span className="tabular-nums">{allComments.length || post.comments}</span>
             </button>
           </div>
         </div>
@@ -342,8 +380,7 @@ export default function PostCard({
               <ul className="space-y-3">
                 {allComments.map((c, i) => (
                   <li key={i} className="flex gap-2.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {c.avatar ? (
+                          {c.avatar ? (
                       <img
                         src={c.avatar}
                         alt=""
@@ -376,14 +413,17 @@ export default function PostCard({
             ) : (
               <p className="text-xs text-moon/60">还没有评论，来抢沙发～</p>
             )}
-            <Comments
-              term={post.id}
-              discussionUrl={
-                thread
-                  ? `https://github.com/${GISCUS.repo}/discussions/${thread.number}`
-                  : undefined
-              }
-            />
+            <p className="mt-4 text-[11px] text-moon/45">
+              评论每小时从 GitHub Discussions 同步；{" "}
+              <a
+                href={likeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-aurora underline-offset-2 hover:underline"
+              >
+                在 GitHub 查看完整讨论 →
+              </a>
+            </p>
           </div>
         )}
       </div>

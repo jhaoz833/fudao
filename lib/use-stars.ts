@@ -2,11 +2,10 @@
 /* eslint-disable react-hooks/set-state-in-effect -- 已献星记录在客户端补水后读取，避免 SSR 不一致 */
 
 import { useCallback, useEffect, useState } from "react";
+import { ONLINE_WORKER_URL as WORKER_URL } from "@/lib/site";
 
 // 献星：访客向作品致敬（复用在线人数 Worker，D1 表 stars）
 // 与动态"点赞"语义区分——点赞是交流，献星是仰望。
-const WORKER_URL =
-  process.env.NEXT_PUBLIC_ONLINE_WORKER_URL || "https://online.zojoho123456.workers.dev";
 
 export function useStars(workIds: string[]) {
   // stars: slug -> 已献星数；mine: 当前访客已献过星的 slug 集合

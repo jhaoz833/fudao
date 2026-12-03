@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-// 在线人数 Worker 地址（Cloudflare Worker + D1），也可用环境变量 NEXT_PUBLIC_ONLINE_WORKER_URL 覆盖
-const WORKER_URL =
-  process.env.NEXT_PUBLIC_ONLINE_WORKER_URL || "https://online.zojoho123456.workers.dev";
+import { ONLINE_WORKER_URL as WORKER_URL } from "@/lib/site";
 
 const HEARTBEAT_MS = 60_000; // 心跳间隔
 const POLL_MS = 30_000; // 拉取人数间隔

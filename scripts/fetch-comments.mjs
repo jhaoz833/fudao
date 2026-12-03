@@ -6,10 +6,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const OWNER = "jhaoz833";
-const NAME = "jhaoz833.github.io";
-const ANNOUNCE_CATEGORY_ID = "DIC_kwDOUI6We84DEhRC"; // Announcements：官方动态评论区
-const COMMUNITY_CATEGORY_NAME = "动态"; // 社区动态分类（任何人可发帖）
+const site = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "site.config.json"), "utf8")
+);
+const OWNER = site.repo.owner;
+const NAME = site.repo.name;
+const ANNOUNCE_CATEGORY_ID = site.discussions.announceCategoryId; // 官方动态评论区
+const COMMUNITY_CATEGORY_NAME = site.discussions.communityCategoryName; // 社区动态分类
 const token = process.env.GITHUB_TOKEN;
 
 if (!token) {

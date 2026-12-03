@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import worksData from "@/data/works.json";
 import type { Work } from "@/lib/types";
@@ -75,13 +76,13 @@ export default function WorksPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-10 pt-28">
-      <header className="mb-10 text-center">
-        <p className="text-xs tracking-[0.5em] text-moon">✦ TREASURY</p>
-        <h1 className="gradient-text mt-3 text-3xl font-bold">宝库</h1>
-        <p className="mt-3 text-sm text-moon/80">
+      <header className="mb-8 text-center">
+        <p className="eyebrow justify-center">TREASURY · COLLECTION</p>
+        <h1 className="section-title mt-3 text-4xl sm:text-5xl">宝库</h1>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-moon/75">
           白天做设计，晚上收集星光——岛所珍视的，都在这里
         </p>
-        <p className="mt-1 text-xs text-moon/50">{works.length} 件藏品</p>
+        <span className="chip mt-4">{works.length} 件藏品</span>
       </header>
 
       {/* 巡展路线（标签筛选） */}
@@ -236,6 +237,12 @@ export default function WorksPage() {
               <div className="flex flex-wrap items-start justify-between gap-4 p-6 sm:flex-nowrap">
                 <div className="min-w-0 flex-1">
                   <Plate w={active} />
+                  <Link
+                    href={`/works/${active.slug}`}
+                    className="mt-4 inline-block text-xs text-aurora underline-offset-2 hover:underline"
+                  >
+                    查看永久链接 →
+                  </Link>
                 </div>
                 <div className="flex shrink-0 flex-col items-center gap-2 border-white/10 pt-1 sm:border-l sm:pl-5">
                   <button

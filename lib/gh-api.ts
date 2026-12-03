@@ -1,6 +1,6 @@
 "use client";
 
-import { COMMUNITY_CATEGORY_ID, REPO_ID } from "@/lib/site";
+import { COMMUNITY_CATEGORY_ID, REPO_FULL, REPO_ID } from "@/lib/site";
 import type { PostComment } from "@/lib/types";
 
 // 登录者发社区动态：在"动态"分类创建讨论帖，同步后进入动态流
@@ -58,7 +58,7 @@ export async function setHeart(
   myLogin: string,
   want: "like" | "unlike"
 ): Promise<"like" | "unlike"> {
-  const base = `https://api.github.com/repos/jhaoz833/jhaoz833.github.io/discussions/${discussionNumber}/reactions`;
+  const base = `https://api.github.com/repos/${REPO_FULL}/discussions/${discussionNumber}/reactions`;
   const headers = {
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json",

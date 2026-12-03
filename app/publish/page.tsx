@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react-hooks/set-state-in-effect -- 本地令牌与草稿需要在客户端挂载后恢复 */
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -6,8 +7,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { compressImage, dataUrlToBase64, type CompressedImage } from "@/lib/image";
 import { clearDraft, clearToken, getToken, loadDraft, saveDraft, setToken } from "@/lib/publish-store";
 import { POST_ANIMATIONS, cardVariants, type PostAnimationKey } from "@/lib/animations";
+import { REPO_FULL } from "@/lib/site";
 
-const REPO = "jhaoz833/jhaoz833.github.io";
+const REPO = REPO_FULL;
 const TAG_CHOICES = ["日常", "练习", "碎片", "灵感", "作品"];
 
 type Status = { kind: "idle" | "working" | "ok" | "error"; message?: string; url?: string };

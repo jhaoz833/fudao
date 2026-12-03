@@ -3,11 +3,11 @@
 // 2. GET data/posts.json 取 sha → 追加新动态 → PUT 写回
 // 全部直连 api.github.com，PAT 只用于这里。
 import type { Post, Work } from "@/lib/types";
+import { REPO_FULL, SITE_URL } from "@/lib/site";
 import creatorsData from "@/data/creators.json";
 
-const REPO = "jhaoz833/jhaoz833.github.io";
 const BRANCH = "main";
-const API = `https://api.github.com/repos/${REPO}/contents`;
+const API = `https://api.github.com/repos/${REPO_FULL}/contents`;
 
 async function ghFetch(url: string, token: string, init?: RequestInit) {
   const res = await fetch(url, {
@@ -89,7 +89,7 @@ export async function publishPost(opts: {
   const encoded = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(posts, null, 2))));
   await putFile(token, "data/posts.json", encoded, `发布动态：${text.slice(0, 24)}`, file.sha);
 
-  return `https://jhaoz833.github.io/moments`;
+  return `${SITE_URL}/moments`;
 }
 
 // 入藏作品：图片提交到 /images/works/<id>.jpg，追加 works.json
@@ -135,7 +135,7 @@ export async function publishWork(opts: {
   const encoded = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(works, null, 2))));
   await putFile(token, "data/works.json", encoded, `入藏作品：${title}`, file.sha);
 
-  return `https://jhaoz833.github.io/works`;
+  return `${SITE_URL}/works`;
 }
 
 // 用 PAT 校验当前用户名，并核对创作者白名单
