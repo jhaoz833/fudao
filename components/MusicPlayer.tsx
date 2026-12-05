@@ -246,24 +246,6 @@ export default function MusicPlayer() {
     };
   }, [getAudio]);
 
-  // 打开网站后的第一次点击（进岛门/页面任意处）即开始播放第一首。
-// 浏览器不允许无手势自动播放，这个手势正好是最自然的时机。
-const autostartDoneRef = useRef(false);
-  useEffect(() => {
-    const start = (e: PointerEvent) => {
-      if (autostartDoneRef.current) return;
-      const t = e.target as HTMLElement | null;
-      if (t && t.closest("[data-music-player]")) return; // 用户在直接操作播放器
-      autostartDoneRef.current = true;
-      const a = audioRef.current;
-      if (a && a.src && !a.paused) return; // 已经在播
-      loadTrackRef.current(0, true);
-    };
-    document.addEventListener("pointerdown", start, true);
-    return () => document.removeEventListener("pointerdown", start, true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   // 静音同步
   useEffect(() => {
     if (audioRef.current) audioRef.current.muted = muted;

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+import HomeBanner from "@/components/HomeBanner";
 import PostCard from "@/components/PostCard";
 import WorkCard from "@/components/WorkCard";
 import IslandVideo from "@/components/IslandVideo";
@@ -27,7 +28,7 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="relative mx-auto flex min-h-[100svh] max-w-6xl items-center px-5 pb-20 pt-32 sm:px-8 sm:pt-36">
+      <section className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-5 pb-20 pt-24 sm:px-8 sm:pt-28">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-56 overflow-hidden">
           <svg viewBox="0 0 1440 224" preserveAspectRatio="none" className="h-full w-full">
             <defs>
@@ -49,6 +50,8 @@ export default function HomePage() {
             <circle cx="1210" cy="104" r="1.1" fill="#e9ecff" opacity="0.6" />
           </svg>
         </div>
+
+        <HomeBanner />
 
         <div className="relative grid w-full items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10">
           <motion.div

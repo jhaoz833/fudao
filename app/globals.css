@@ -241,6 +241,36 @@ body {
   50% { background-position: 100% 0%; }
 }
 
+/* 首页公告横幅：一道星光缓缓扫过玻璃表面 */
+.banner-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(233, 236, 255, 0.055) 42%,
+    rgba(245, 217, 160, 0.075) 55%,
+    transparent 100%
+  );
+  transform: translateX(-130%) skewX(-14deg);
+  animation: banner-sheen 5.5s ease-in-out 1.4s infinite;
+}
+@keyframes banner-sheen {
+  0% { transform: translateX(-130%) skewX(-14deg); }
+  55%, 100% { transform: translateX(320%) skewX(-14deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-sheen::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* 卡片悬停：星光描边（上浮交给悬浮动画本身） */
 .card-glow {
   transition: border-color 0.4s, box-shadow 0.4s;
