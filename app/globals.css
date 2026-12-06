@@ -563,6 +563,57 @@ body {
   background: transparent;
 }
 
+/* 灵感实验室：银河卡片缩略图的轨道旋转 */
+@keyframes lab-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lab-orbit-spin {
+  animation: lab-orbit-spin var(--lab-dur, 12s) linear infinite;
+}
+
+/* 重生扫光：行星完成「消散→重生」时，一道光掠过生命条 */
+@keyframes lifebar-glimmer {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+.lifebar-glimmer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(245, 217, 160, 0.5) 45%,
+    rgba(252, 242, 214, 0.85) 55%,
+    transparent 100%
+  );
+  animation: lifebar-glimmer 0.9s ease-out 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-orbit-spin {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

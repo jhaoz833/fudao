@@ -21,7 +21,7 @@ const grid = {
   show: { transition: { staggerChildren: 0.1 } },
 };
 
-const heroFeatures = ["图文动态", "作品策展", "专属小岛"];
+const heroFeatures = ["图文动态", "作品策展", "专属小岛", "灵感玩法"];
 
 export default function HomePage() {
   const reduceMotion = Boolean(useReducedMotion());

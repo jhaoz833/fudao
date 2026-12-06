@@ -4,6 +4,7 @@ const LINKS = [
   { href: "/moments", label: "动态" },
   { href: "/works", label: "宝库" },
   { href: "/star-sea", label: "星海" },
+  { href: "/lab", label: "玩法" },
   { href: "/island", label: "岛屿" },
   { href: "/about", label: "关于" },
 ];
