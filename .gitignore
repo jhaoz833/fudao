@@ -44,3 +44,6 @@ next-env.d.ts
 AGENTS.md
 CLAUDE.md
 .wrangler/
+
+# 由 npm run plays:build 生成的公开作品数据（Zgent 导入用；不提交）
+/public/data/

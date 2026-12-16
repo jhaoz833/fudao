@@ -2,6 +2,35 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
+import playsData from "@/data/community_plays.json";
+
+type CommunityPlay = {
+  slug: string;
+  title: string;
+  summary: string;
+  author: { github: string; display: string };
+  tags: string[];
+  controls: string;
+  license: string;
+  palette: string[];
+  source?: { skill?: string; module?: string; inspiration?: string };
+  remix_of?: string | null;
+  remixes?: string[];
+  featured?: boolean;
+  verify: { playable: boolean; passed: number; total: number; at: string };
+};
+
+type PlaysPayload = {
+  plays: CommunityPlay[];
+  season?: { title: string; hint?: string; tag?: string };
+};
+
+/** 岛民作品：由 Zgent 开发、导出上岛包、经上岛校验后上架（scripts/build-community-plays.mjs 生成） */
+const PLAYS_PAYLOAD = playsData as PlaysPayload;
+const COMMUNITY_PLAYS = [...PLAYS_PAYLOAD.plays].sort(
+  (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+);
+const PLAY_SEASON = PLAYS_PAYLOAD.season ?? null;
 
 /** 实验室里已入驻的玩法 */
 const EXPERIMENTS = [
@@ -168,6 +197,107 @@ export default function LabHub() {
           ))}
         </div>
       </section>
+
+      {/* 岛民作品：Zgent 开发 → 上岛包 → 浮岛上架 */}
+      {COMMUNITY_PLAYS.length > 0 && (
+        <section id="community" className="mt-16 scroll-mt-24">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">
+                <span aria-hidden>✦</span> FROM ZGENT
+              </p>
+              <h2 className="section-title mt-2">岛民作品</h2>
+            </div>
+            <span className="chip border-aurora/25 bg-aurora/10 text-aurora">
+              {COMMUNITY_PLAYS.length} 件 · 全部经 Zgent 验收
+            </span>
+          </div>
+          <p className="mb-6 max-w-2xl text-sm leading-7 text-moon/85">
+            用 Zgent 在本地做出来、带验收回执的能玩小东西：单文件、零外链、打开就能玩。
+            点开作品页直接试玩（沙箱 iframe，不碰浮岛账号）；想改一个自己的，就在作品页点「用 Zgent 改一改」。
+          </p>
+          {PLAY_SEASON && (
+            <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-gold/25 bg-gold/[0.06] px-4 py-3">
+              <span className="chip border-gold/30 bg-gold/10 text-gold">✦ 主题周</span>
+              <span className="font-display text-sm font-bold tracking-wide text-star">{PLAY_SEASON.title}</span>
+              {PLAY_SEASON.hint ? (
+                <span className="text-xs leading-6 text-moon/75">{PLAY_SEASON.hint}</span>
+              ) : null}
+            </div>
+          )}
+          <div className="grid gap-5 md:grid-cols-3">
+            {COMMUNITY_PLAYS.map((play, index) => {
+              const dark = play.palette[0] ?? "#0b1026";
+              const accent = play.palette[1] ?? "#f5d9a0";
+              return (
+                <motion.div
+                  key={play.slug}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.55, delay: 0.06 * index, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Link
+                    href={`/lab/plays/${play.slug}`}
+                    className="glass group flex h-full flex-col overflow-hidden rounded-3xl p-4 transition duration-200 hover:-translate-y-1 hover:border-aurora/35"
+                  >
+                    <div
+                      className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10"
+                      style={{
+                        background: `radial-gradient(120% 110% at 78% 8%, ${accent}66, transparent 58%), linear-gradient(155deg, ${dark}, #04050d 82%)`,
+                      }}
+                    >
+                      <span
+                        aria-hidden
+                        className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80"
+                        style={{
+                          background: `radial-gradient(circle at 35% 30%, #ffffff, ${accent} 46%, transparent 72%)`,
+                        }}
+                      />
+                      <span className="absolute left-3 top-3 text-[10px] font-semibold tracking-[0.24em] text-white/60">
+                        ZGENT PLAY
+                      </span>
+                      <span className="chip absolute bottom-3 left-3 border-gold/30 bg-void/55 text-gold backdrop-blur-sm">
+                        ✦ 验收通过
+                      </span>
+                      {(play.featured || play.remix_of) && (
+                        <span className="absolute right-3 top-3 flex gap-1.5">
+                          {play.featured && (
+                            <span className="chip border-gold/30 bg-void/60 text-gold backdrop-blur-sm">✦ 精选</span>
+                          )}
+                          {play.remix_of && (
+                            <span className="chip border-aurora/30 bg-void/60 text-aurora backdrop-blur-sm">二创</span>
+                          )}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
+                      <h3 className="font-display text-xl font-black tracking-wide text-star transition group-hover:text-gold">
+                        {play.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-7 text-moon/85">{play.summary}</p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {play.tags.slice(0, 3).map((tag) => (
+                          <span key={tag} className="chip border-white/10 bg-white/4 text-[11px] text-moon/80">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="mt-4 flex items-center justify-between gap-2 text-[11px] text-moon/60">
+                        <span className="min-w-0 truncate">
+                          @{play.author.github || "岛民"} · 由 Zgent 开发
+                          {play.remixes && play.remixes.length > 0 ? ` · 被改编 ${play.remixes.length} 次` : ""}
+                        </span>
+                        <span className="shrink-0 text-aurora transition group-hover:translate-x-0.5">试玩 →</span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* 容器如何运作 */}
       <section className="mt-16">

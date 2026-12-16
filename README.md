@@ -32,6 +32,7 @@ GitHub 账号登陆上岛，每个岛民都有一座**可以装修的专属小�
 | 🎵 音乐灯牌 | 内置播放器 + 伴唱模式：搜一首正在听的歌，浮岛实时逐句滚动歌词 |
 | 📲 PWA | 可安装到手机桌面与电脑，离线也能开壳听歌 |
 | 💬 评论与点赞 | GitHub Discussions 驱动，点赞时小岛会欢呼 |
+| 🛰 岛民作品 | Zgent 上岛包（`community-plays/`）经复检后上架，作品页 `/lab/plays/<slug>` 沙箱 iframe 试玩；「用 Zgent 改一改」可把作品导入本机 Zgent 二创，创作者主页 `/lab/creators/<login>` |
 
 <img src="docs/screenshots/treasury.png" width="820" alt="宝库页"/>
 
@@ -73,6 +74,7 @@ git clone https://github.com/jhaoz833/fudao.git
 cd fudao
 npm install
 npm run dev      # http://localhost:3000
+npm run plays:build  # 复检 community-plays/ 上岛包 → 生成 data/community_plays*.json 与 public/data/（供 Zgent 导入）
 npm run typecheck
 npm run build    # 静态导出到 out/
 ```
@@ -96,6 +98,7 @@ python scripts/make-icons.py          # PWA 图标组
 app/            页面（首页 / 动态 / 宝库 / 岛屿 / 关于 / 发布器 / 详情页）
 components/     星空画布 · 播放器 · 小岛 · 发布器 …
 data/           动态 / 作品 / 音乐 / 公告（JSON）
+community-plays/ Zgent 上岛包（每件作品一个目录：manifest + entry.html + cover.svg；season.json 为主题周）
 lib/            登录 · 事件总线 · 歌词解析 · 安装状态
 public/music    音频与 .lrc 歌词
 scripts/        全部资源生成与构建脚本

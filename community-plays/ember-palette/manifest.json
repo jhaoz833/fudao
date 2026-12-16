@@ -1,0 +1,70 @@
+{
+  "schema": "fudao.play/1",
+  "slug": "ember-palette",
+  "title": "余烬配色 · 从深夜烧到天亮",
+  "summary": "拖动一条时间轴，看一套配色从深夜慢慢烧到天亮。",
+  "author": {
+    "github": "jhaoz833",
+    "display": "岛主"
+  },
+  "entry": "entry.html",
+  "sha256": "40cb5d69552a609b59e1ac18051f22b494acf9d4c7be02e9c7e10116d6695248",
+  "size": 3193,
+  "tags": [
+    "配色",
+    "渐变",
+    "光影",
+    "拖动"
+  ],
+  "board": "play",
+  "controls": "拖动时间轴",
+  "palette": [
+    "#141026",
+    "#ff9a5a"
+  ],
+  "license": "CC-BY-4.0",
+  "source": {
+    "skill": "creative-lab",
+    "module": "银河漫游",
+    "inspiration": "galaxy:烛龙"
+  },
+  "remix_of": null,
+  "created_with": "Zgent 0.5.0",
+  "verify": {
+    "playable": true,
+    "checks": [
+      {
+        "id": "single-file",
+        "ok": true,
+        "note": "未引用外部脚本 / 样式表"
+      },
+      {
+        "id": "no-external-url",
+        "ok": true,
+        "note": "没有出现 http(s) 外链"
+      },
+      {
+        "id": "has-title",
+        "ok": true,
+        "note": "<title>余烬配色 · 从深夜烧到天亮</title>"
+      },
+      {
+        "id": "has-description",
+        "ok": true,
+        "note": "拖动一条时间轴，看一套配色从深夜慢慢烧到天亮。"
+      },
+      {
+        "id": "interactive",
+        "ok": true,
+        "note": "检测到输入控件或事件监听"
+      },
+      {
+        "id": "size-ok",
+        "ok": true,
+        "note": "3.1 KB / 300 KB"
+      }
+    ],
+    "failed": [],
+    "at": "2026-12-16T15:14:56"
+  }
+}

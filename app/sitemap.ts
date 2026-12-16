@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import postsData from "@/data/posts.json";
 import communityData from "@/data/community.json";
 import worksData from "@/data/works.json";
+import communityPlaysData from "@/data/community_plays.json";
 import type { Post, Work } from "@/lib/types";
 
 export const dynamic = "force-static";
@@ -35,5 +36,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...pages, ...postPages, ...workPages];
+  const communityPlays = (
+    communityPlaysData as {
+      plays: { slug: string; author: { github: string; display: string } }[];
+    }
+  ).plays;
+  const playPages = communityPlays.map((play) => ({
+    url: `${base}/lab/plays/${play.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.72,
+  }));
+
+  const creatorLogins = Array.from(
+    new Set(communityPlays.map((play) => play.author.github).filter(Boolean))
+  );
+  const creatorPages = creatorLogins.map((login) => ({
+    url: `${base}/lab/creators/${login}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.55,
+  }));
+
+  return [...pages, ...postPages, ...workPages, ...playPages, ...creatorPages];
 }

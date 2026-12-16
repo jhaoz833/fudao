@@ -1,0 +1,71 @@
+{
+  "schema": "fudao.play/1",
+  "slug": "rain-island",
+  "title": "雨岛 · 会变成星星的雨",
+  "summary": "点一下正在落下的雨滴，它会停在半空变成一颗星星。",
+  "author": {
+    "github": "jhaoz833",
+    "display": "岛主"
+  },
+  "entry": "entry.html",
+  "sha256": "d9dea0b5caecffb0b78f45a4bf34dcf3bef458c811d72116fbae05d83e754c48",
+  "size": 3702,
+  "tags": [
+    "雨",
+    "星星",
+    "点击",
+    "互动"
+  ],
+  "board": "play",
+  "controls": "点落下的雨滴",
+  "palette": [
+    "#0a1230",
+    "#7fe3d4"
+  ],
+  "license": "CC-BY-4.0",
+  "source": {
+    "skill": "creative-lab",
+    "module": "星海垂钓",
+    "inspiration": "fudao-fishing:岛心鲸"
+  },
+  "remix_of": null,
+  "created_with": "Zgent 0.5.0",
+  "verify": {
+    "playable": true,
+    "checks": [
+      {
+        "id": "single-file",
+        "ok": true,
+        "note": "未引用外部脚本 / 样式表"
+      },
+      {
+        "id": "no-external-url",
+        "ok": true,
+        "note": "没有出现 http(s) 外链"
+      },
+      {
+        "id": "has-title",
+        "ok": true,
+        "note": "<title>雨岛 · 会变成星星的雨</title>"
+      },
+      {
+        "id": "has-description",
+        "ok": true,
+        "note": "点一下正在落下的雨滴，它会停在半空变成一颗星星。"
+      },
+      {
+        "id": "interactive",
+        "ok": true,
+        "note": "检测到输入控件或事件监听"
+      },
+      {
+        "id": "size-ok",
+        "ok": true,
+        "note": "3.6 KB / 300 KB"
+      }
+    ],
+    "failed": [],
+    "at": "2026-12-16T15:14:56"
+  },
+  "featured": true
+}

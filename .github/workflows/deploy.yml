@@ -30,6 +30,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: 复检岛民作品上岛包（community-plays/ → data/*.json）
+        run: npm run plays:build
       - name: 拉取 Discussions 评论烘入页面
         run: node scripts/fetch-comments.mjs
         env:

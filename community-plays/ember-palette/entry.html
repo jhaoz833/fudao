@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余烬配色 · 从深夜烧到天亮</title>
+<meta name="description" content="拖动一条时间轴，看一套配色从深夜慢慢烧到天亮。">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#05060f;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#e9ecff}
+#sky{position:fixed;inset:0;transition:background .2s linear}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;box-sizing:border-box;text-align:center}
+h1{margin:0;font-size:clamp(26px,4.2vw,40px);letter-spacing:.12em;font-weight:900;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+p.sub{margin:0;font-size:13px;letter-spacing:.14em;color:rgba(233,236,255,.78)}
+.swatches{display:flex;gap:10px}
+.sw{width:64px;height:64px;border-radius:16px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+.ctrl{width:min(520px,86vw);padding:16px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:rgba(5,6,15,.48);backdrop-filter:blur(14px)}
+input[type=range]{width:100%;accent-color:#f5d9a0;cursor:pointer}
+.row{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(233,236,255,.74);letter-spacing:.08em}
+</style></head>
+<body>
+<div id="sky"></div>
+<div class="wrap">
+  <p class="sub" id="phase">深夜 23:40 · 余烬未熄</p>
+  <h1>余烬配色</h1>
+  <div class="swatches" id="sw"></div>
+  <div class="ctrl">
+    <input id="t" type="range" min="0" max="100" value="18" aria-label="从深夜到天亮">
+    <div class="row"><span>深夜</span><span id="label">拖一下，让它烧到天亮</span><span>天亮</span></div>
+  </div>
+</div>
+<script>
+const stops=[[8,10,30],[24,20,52],[92,38,42],[255,154,98],[245,217,160],[255,243,214]];
+const phases=[[0,'深夜 23:40 · 余烬未熄'],[.34,'凌晨 03:10 · 第一粒火星'],[.68,'清晨 05:30 · 天边烧起来了'],[.98,'天亮 06:20 · 余烬余温']];
+const t=document.getElementById('t'),sky=document.getElementById('sky'),sw=document.getElementById('sw'),phase=document.getElementById('phase'),label=document.getElementById('label');
+function mix(a,b,k){return Math.round(a+(b-a)*k)}
+function color(v){const pos=v*(stops.length-1),i=Math.min(stops.length-2,Math.floor(pos)),k=pos-i;const A=stops[i],B=stops[i+1];return [mix(A[0],B[0],k),mix(A[1],B[1],k),mix(A[2],B[2],k)]}
+function hex(c){return '#'+c.map(n=>n.toString(16).padStart(2,'0')).join('')}
+function draw(){const v=+t.value/100;const c0=color(Math.max(0,v-.25)),c1=color(v),c2=color(Math.min(1,v+.35));
+ sky.style.background=`radial-gradient(110% 90% at 50% 108%, rgb(${c2.join(',')}) 0%, rgb(${c1.join(',')}) 38%, rgb(${c0.join(',')}) 82%)`;
+ sw.innerHTML='';for(let i=0;i<5;i++){const c=color(i/4);const d=document.createElement('div');d.className='sw';d.style.background=hex(c);d.title=hex(c);sw.appendChild(d)}
+ const p=phases.filter(x=>v>=x[0]).pop();phase.textContent=p[1];label.textContent=hex(color(v));}
+t.addEventListener('input',draw);draw();
+</script></body></html>

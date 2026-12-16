@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "plays:build": "node scripts/build-community-plays.mjs",
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {

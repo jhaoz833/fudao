@@ -1,0 +1,169 @@
+{
+  "schema": "fudao.plays/1",
+  "updated_at": "2026-12-16T12:09:40.317Z",
+  "season": {
+    "title": "做一个会下雨的小岛",
+    "hint": "从「雨岛」出发，用 Zgent 做一件会下雨、会发光、会回应你的小东西，导出上岛包提交 PR 就能上展台。",
+    "tag": "雨"
+  },
+  "plays": [
+    {
+      "slug": "ember-palette",
+      "title": "余烬配色 · 从深夜烧到天亮",
+      "summary": "拖动一条时间轴，看一套配色从深夜慢慢烧到天亮。",
+      "author": {
+        "github": "jhaoz833",
+        "display": "岛主"
+      },
+      "tags": [
+        "配色",
+        "渐变",
+        "光影",
+        "拖动"
+      ],
+      "controls": "拖动时间轴",
+      "board": "play",
+      "license": "CC-BY-4.0",
+      "palette": [
+        "#141026",
+        "#ff9a5a"
+      ],
+      "source": {
+        "skill": "creative-lab",
+        "module": "银河漫游",
+        "inspiration": "galaxy:烛龙"
+      },
+      "remix_of": null,
+      "remixes": [],
+      "featured": false,
+      "created_with": "Zgent 0.5.0",
+      "size": 3193,
+      "verify": {
+        "playable": true,
+        "passed": 6,
+        "total": 6,
+        "sha256": "40cb5d69552a609b59e1ac18051f22b494acf9d4c7be02e9c7e10116d6695248",
+        "at": "2026-12-16T15:14:56"
+      }
+    },
+    {
+      "slug": "moon-dial",
+      "title": "望舒的月亮拨盘",
+      "summary": "拖动月相，看潮汐跟着月亮一起呼吸。",
+      "author": {
+        "github": "jhaoz833",
+        "display": "岛主"
+      },
+      "tags": [
+        "月相",
+        "潮汐",
+        "天文",
+        "拖动"
+      ],
+      "controls": "拖动月相反复圆缺",
+      "board": "play",
+      "license": "CC-BY-4.0",
+      "palette": [
+        "#0b1026",
+        "#f5d9a0"
+      ],
+      "source": {
+        "skill": "creative-lab",
+        "module": "银河漫游",
+        "inspiration": "galaxy:望舒"
+      },
+      "remix_of": null,
+      "remixes": [],
+      "featured": false,
+      "created_with": "Zgent 0.5.0",
+      "size": 5623,
+      "verify": {
+        "playable": true,
+        "passed": 6,
+        "total": 6,
+        "sha256": "8527ef047b8b8e1d1020bfff347370053a5e7423c3a57e56f37caeacc497ef43",
+        "at": "2026-12-16T15:14:57"
+      }
+    },
+    {
+      "slug": "rain-island",
+      "title": "雨岛 · 会变成星星的雨",
+      "summary": "点一下正在落下的雨滴，它会停在半空变成一颗星星。",
+      "author": {
+        "github": "jhaoz833",
+        "display": "岛主"
+      },
+      "tags": [
+        "雨",
+        "星星",
+        "点击",
+        "互动"
+      ],
+      "controls": "点落下的雨滴",
+      "board": "play",
+      "license": "CC-BY-4.0",
+      "palette": [
+        "#0a1230",
+        "#7fe3d4"
+      ],
+      "source": {
+        "skill": "creative-lab",
+        "module": "星海垂钓",
+        "inspiration": "fudao-fishing:岛心鲸"
+      },
+      "remix_of": null,
+      "remixes": [
+        "rain-island-remix"
+      ],
+      "featured": true,
+      "created_with": "Zgent 0.5.0",
+      "size": 3702,
+      "verify": {
+        "playable": true,
+        "passed": 6,
+        "total": 6,
+        "sha256": "d9dea0b5caecffb0b78f45a4bf34dcf3bef458c811d72116fbae05d83e754c48",
+        "at": "2026-12-16T15:14:56"
+      }
+    },
+    {
+      "slug": "rain-island-remix",
+      "title": "雨岛 · 潮汐星雨",
+      "summary": "拖动潮汐滑块，再点落下的雨滴：退潮时星星是金色，涨潮时斜着飞成青色星群。",
+      "author": {
+        "github": "jhaoz833",
+        "display": "岛主"
+      },
+      "tags": [
+        "雨",
+        "潮汐",
+        "星星",
+        "拖动"
+      ],
+      "controls": "拖潮汐滑块，点雨滴",
+      "board": "play",
+      "license": "CC-BY-4.0",
+      "palette": [
+        "#04050d",
+        "#f5d9a0"
+      ],
+      "source": {
+        "skill": "creative-lab",
+        "module": "浮岛改编",
+        "inspiration": "fudao:rain-island"
+      },
+      "remix_of": "rain-island",
+      "remixes": [],
+      "featured": false,
+      "created_with": "Zgent 0.5.0",
+      "size": 5292,
+      "verify": {
+        "playable": true,
+        "passed": 6,
+        "total": 6,
+        "sha256": "4559509ab132ba714b3bf2b049eddd25d90de763892f3851b84729051a7b5033",
+        "at": "2026-12-16T19:42:23"
+      }
+    }
+  ]
+}

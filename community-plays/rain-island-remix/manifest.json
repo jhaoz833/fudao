@@ -1,0 +1,70 @@
+{
+  "schema": "fudao.play/1",
+  "slug": "rain-island-remix",
+  "title": "雨岛 · 潮汐星雨",
+  "summary": "拖动潮汐滑块，再点落下的雨滴：退潮时星星是金色，涨潮时斜着飞成青色星群。",
+  "author": {
+    "github": "jhaoz833",
+    "display": "岛主"
+  },
+  "entry": "entry.html",
+  "sha256": "4559509ab132ba714b3bf2b049eddd25d90de763892f3851b84729051a7b5033",
+  "size": 5292,
+  "tags": [
+    "雨",
+    "潮汐",
+    "星星",
+    "拖动"
+  ],
+  "board": "play",
+  "controls": "拖潮汐滑块，点雨滴",
+  "palette": [
+    "#04050d",
+    "#f5d9a0"
+  ],
+  "license": "CC-BY-4.0",
+  "source": {
+    "skill": "creative-lab",
+    "module": "浮岛改编",
+    "inspiration": "fudao:rain-island"
+  },
+  "remix_of": "rain-island",
+  "created_with": "Zgent 0.5.0",
+  "verify": {
+    "playable": true,
+    "checks": [
+      {
+        "id": "single-file",
+        "ok": true,
+        "note": "未引用外部脚本 / 样式表"
+      },
+      {
+        "id": "no-external-url",
+        "ok": true,
+        "note": "没有出现 http(s) 外链"
+      },
+      {
+        "id": "has-title",
+        "ok": true,
+        "note": "<title>雨岛 · 潮汐星雨</title>"
+      },
+      {
+        "id": "has-description",
+        "ok": true,
+        "note": "拖动潮汐滑块，再点落下的雨滴：退潮时星星是金色，涨潮时斜着飞…"
+      },
+      {
+        "id": "interactive",
+        "ok": true,
+        "note": "检测到输入控件或事件监听"
+      },
+      {
+        "id": "size-ok",
+        "ok": true,
+        "note": "5.2 KB / 300 KB"
+      }
+    ],
+    "failed": [],
+    "at": "2026-12-16T19:42:23"
+  }
+}

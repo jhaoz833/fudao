@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>望舒的月亮拨盘</title>
+<meta name="description" content="拖动月相，看潮汐跟着月亮一起呼吸。">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1026;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#e9ecff}
+canvas{display:block;width:100%;height:100%}
+.ui{position:fixed;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px;text-align:center;pointer-events:none}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.3em;color:#f5d9a0;font-weight:700}
+h1{margin:0;font-size:clamp(26px,4.6vw,42px);letter-spacing:.16em;font-weight:900;text-shadow:0 10px 40px rgba(142,162,255,.4)}
+.phase{margin:0;font-size:13.5px;letter-spacing:.14em;color:#c9d3ff}
+.dial{width:min(520px,86vw);padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(8,10,30,.62);backdrop-filter:blur(14px);pointer-events:auto}
+input[type=range]{width:100%;accent-color:#f5d9a0;cursor:pointer}
+.hint{margin:0;font-size:12px;letter-spacing:.1em;color:#9aa3c7}
+.hint b{color:#f5d9a0}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+  <p class="eyebrow">望舒 · 银月驭者</p>
+  <h1>月亮拨盘</h1>
+  <p class="phase" id="phase">满月 · 潮汐最盛</p>
+  <div class="dial"><input id="t" type="range" min="0" max="100" value="50" aria-label="月相"></div>
+  <p class="hint">拖一下月亮，潮汐跟着它一起呼吸 · 月龄 <b id="day">14.8</b> / 29.5 天</p>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,DPR,val=50,tt=0,last=performance.now(),stars=[];
+function size(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
+ stars=[];let seed=712367;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+ for(let i=0;i<90;i++)stars.push({x:rnd()*W,y:rnd()*H*.62,r:.4+rnd()*1.2,a:.2+rnd()*.5,p:rnd()*6.28});}
+size();addEventListener('resize',size);
+function phaseName(v){if(v<7)return'新月 · 潮平';if(v<24)return'蛾眉月 · 潮初起';if(v<42)return'上弦月 · 潮渐涨';if(v<58)return'满月 · 潮汐最盛';if(v<76)return'亏凸月 · 潮缓退';if(v<93)return'下弦月 · 潮落';return'残月 · 等下一个新月'}
+const T=document.getElementById('t');
+function update(){document.getElementById('phase').textContent=phaseName(val);document.getElementById('day').textContent=(val/100*29.5).toFixed(1)}
+T.addEventListener('input',()=>{val=+T.value;update()});update();
+function moon(mx,my,R,theta,t){
+ const k=Math.cos(theta),spring=Math.abs(k);
+ const halo=x.createRadialGradient(mx,my,R*.4,mx,my,R*2.8);
+ halo.addColorStop(0,`rgba(214,226,255,${.3+.2*spring})`);halo.addColorStop(1,'rgba(214,226,255,0)');
+ x.fillStyle=halo;x.beginPath();x.arc(mx,my,R*2.8,0,6.283);x.fill();
+ x.fillStyle='#11183a';x.beginPath();x.arc(mx,my,R,0,6.283);x.fill();
+ x.save();x.beginPath();
+ if(theta<Math.PI){
+  x.arc(mx,my,R,-Math.PI/2,Math.PI/2,false);
+  x.ellipse(mx,my,Math.max(.01,R*Math.abs(k)),R,0,Math.PI/2,-Math.PI/2,k>0);
+ }else{
+  x.arc(mx,my,R,Math.PI/2,Math.PI*1.5,false);
+  x.ellipse(mx,my,Math.max(.01,R*Math.abs(k)),R,0,Math.PI*1.5,Math.PI/2,k>0);
+ }
+ x.closePath();x.clip();
+ const lit=x.createRadialGradient(mx-R*.35,my-R*.4,R*.1,mx,my,R*1.15);
+ lit.addColorStop(0,'#ffffff');lit.addColorStop(.55,'#e3e9ff');lit.addColorStop(1,'#a9b6e8');
+ x.fillStyle=lit;x.beginPath();x.arc(mx,my,R,0,6.283);x.fill();
+ x.fillStyle='rgba(70,84,150,.22)';
+ x.beginPath();x.arc(mx-R*.3,my-R*.18,R*.22,0,6.283);x.fill();
+ x.beginPath();x.arc(mx+R*.25,my+R*.3,R*.14,0,6.283);x.fill();
+ x.beginPath();x.arc(mx+R*.12,my-R*.38,R*.1,0,6.283);x.fill();
+ x.restore();
+ x.strokeStyle='rgba(245,217,160,.28)';x.lineWidth=1;
+ x.beginPath();x.ellipse(mx,my,R*1.9,R*.56,-.32,0,6.283);x.stroke();
+ const ox=mx+Math.cos(t*.5)*R*1.9,oy=my+Math.sin(t*.5)*R*.56*Math.sin(-.32)+Math.sin(t*.5)*R*.18;
+ x.fillStyle='rgba(245,217,160,.85)';x.beginPath();x.arc(mx+R*1.62,my-R*.32,3,0,6.283);x.fill();
+ return spring;
+}
+function tides(spring,t){
+ const base=H*.74,amp=14+52*spring;
+ const layers=[[amp,'rgba(64,96,220,.34)'],[amp*.72,'rgba(96,126,255,.32)'],[amp*.46,'rgba(127,227,212,.25)']];
+ layers.forEach((L,i)=>{
+  x.beginPath();
+  for(let px=-20;px<=W+20;px+=14){
+   const py=base+i*16+Math.sin(px*.007*(i+1)+t*(.8+i*.25)+i*1.7)*L[0]*(1+.18*Math.sin(t*.6+i));
+   if(px===-20)x.moveTo(px,py);else x.lineTo(px,py);
+  }
+  x.lineTo(W+20,H+20);x.lineTo(-20,H+20);x.closePath();x.fillStyle=L[1];x.fill();
+ });
+ for(let i=0;i<14;i++){
+  const rx=(i*173+W*.3)%W,ry=base+26+(i%4)*15+Math.sin(t*1.4+i)*3;
+  x.fillStyle=`rgba(245,217,160,${.12+.1*Math.sin(t*2+i)+.12*spring})`;
+  x.beginPath();x.arc(rx,ry,1.6+(i%3)*.6,0,6.283);x.fill();
+ }
+}
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;
+ x.clearRect(0,0,W,H);
+ const bg=x.createRadialGradient(W*.5,H*.32,10,W*.5,H*.32,Math.max(W,H)*.85);
+ bg.addColorStop(0,'#141a40');bg.addColorStop(.5,'#0b1026');bg.addColorStop(1,'#04050d');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ for(const s of stars){x.fillStyle=`rgba(226,232,255,${(s.a*(.6+.4*Math.sin(tt*1.2+s.p))).toFixed(3)})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();}
+ const R=Math.max(52,Math.min(112,Math.min(W,H)*.15));
+ const mx=W*.5,my=H*.33;
+ const spring=moon(mx,my,R,(val/100)*Math.PI*2,tt);
+ tides(spring,tt);
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

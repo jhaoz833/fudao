@@ -1,0 +1,70 @@
+{
+  "schema": "fudao.play/1",
+  "slug": "moon-dial",
+  "title": "望舒的月亮拨盘",
+  "summary": "拖动月相，看潮汐跟着月亮一起呼吸。",
+  "author": {
+    "github": "jhaoz833",
+    "display": "岛主"
+  },
+  "entry": "entry.html",
+  "sha256": "8527ef047b8b8e1d1020bfff347370053a5e7423c3a57e56f37caeacc497ef43",
+  "size": 5623,
+  "tags": [
+    "月相",
+    "潮汐",
+    "天文",
+    "拖动"
+  ],
+  "board": "play",
+  "controls": "拖动月相反复圆缺",
+  "palette": [
+    "#0b1026",
+    "#f5d9a0"
+  ],
+  "license": "CC-BY-4.0",
+  "source": {
+    "skill": "creative-lab",
+    "module": "银河漫游",
+    "inspiration": "galaxy:望舒"
+  },
+  "remix_of": null,
+  "created_with": "Zgent 0.5.0",
+  "verify": {
+    "playable": true,
+    "checks": [
+      {
+        "id": "single-file",
+        "ok": true,
+        "note": "未引用外部脚本 / 样式表"
+      },
+      {
+        "id": "no-external-url",
+        "ok": true,
+        "note": "没有出现 http(s) 外链"
+      },
+      {
+        "id": "has-title",
+        "ok": true,
+        "note": "<title>望舒的月亮拨盘</title>"
+      },
+      {
+        "id": "has-description",
+        "ok": true,
+        "note": "拖动月相，看潮汐跟着月亮一起呼吸。"
+      },
+      {
+        "id": "interactive",
+        "ok": true,
+        "note": "检测到输入控件或事件监听"
+      },
+      {
+        "id": "size-ok",
+        "ok": true,
+        "note": "5.5 KB / 300 KB"
+      }
+    ],
+    "failed": [],
+    "at": "2026-12-16T15:14:57"
+  }
+}

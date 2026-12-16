@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨岛 · 会变成星星的雨</title>
+<meta name="description" content="点一下正在落下的雨滴，它会停在半空变成一颗星星。">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#131a3c,#070a1c 55%,#04050d);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#e9ecff}
+canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:15px;letter-spacing:.1em;color:#b6bfe2;pointer-events:none}
+.hud b{color:#f5d9a0;font-weight:700;font-size:17px}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<p class="hud">点落下的雨滴，让它停在半空变成星星 · 已点亮 <b id="n">0</b> 颗</p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,DPR,drops=[],stars=[],bursts=[],n=0;
+function size(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);}
+size();addEventListener('resize',size);
+function drop(){return{x:Math.random()*W,y:-20-Math.random()*H*0.3,vy:170+Math.random()*150,len:13+Math.random()*16,lit:false}}
+for(let i=0;i<72;i++){const d=drop();d.y=Math.random()*H;drops.push(d)}
+for(let i=0;i<70;i++)stars.push({x:Math.random()*W,y:Math.random()*H*0.8,r:.4+Math.random()*1.1,a:.2+Math.random()*.5,p:Math.random()*6.28});
+let last=performance.now(),t=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ x.clearRect(0,0,W,H);
+ for(const s of stars){x.fillStyle=`rgba(226,232,255,${(s.a*(.6+.4*Math.sin(t*1.3+s.p))).toFixed(3)})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();}
+ const ix=W/2,iy=H*.84;const g=x.createRadialGradient(ix,iy,10,ix,iy,W*.46);g.addColorStop(0,'rgba(127,227,212,.2)');g.addColorStop(1,'rgba(4,5,13,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(const d of drops){d.y+=d.vy*dt;if(d.y>H+30){Object.assign(d,drop());}
+  const lg=x.createLinearGradient(d.x,d.y,d.x,d.y-d.len);lg.addColorStop(0,'rgba(180,205,255,.9)');lg.addColorStop(1,'rgba(180,205,255,0)');x.strokeStyle=lg;x.lineWidth=1.6;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x,d.y-d.len);x.stroke();}
+ for(const s of stars){if(!s.lit)continue;const pulse=1+.22*Math.sin(t*3.2+s.p);
+  const R=s.r*3.2*pulse;const rg=x.createRadialGradient(s.x,s.y,0,s.x,s.y,R*2.6);rg.addColorStop(0,'rgba(255,243,214,.98)');rg.addColorStop(.22,'rgba(245,217,160,.6)');rg.addColorStop(.6,'rgba(245,217,160,.16)');rg.addColorStop(1,'rgba(245,217,160,0)');x.fillStyle=rg;x.beginPath();x.arc(s.x,s.y,R*2.6,0,6.283);x.fill();
+  x.strokeStyle=`rgba(255,246,220,${.55*pulse})`;x.lineWidth=1.2;x.beginPath();x.moveTo(s.x-R*2.1,s.y);x.lineTo(s.x+R*2.1,s.y);x.moveTo(s.x,s.y-R*2.1);x.lineTo(s.x,s.y+R*2.1);x.stroke();
+  x.fillStyle='#fff8e6';x.beginPath();x.arc(s.x,s.y,R*.5,0,6.283);x.fill();}
+ for(const b of bursts){const k=(t-b.t0)/.55;if(k>=1)continue;const rad=10+k*70;x.strokeStyle=`rgba(245,217,160,${(1-k)*.85})`;x.lineWidth=2.2*(1-k)+.4;x.beginPath();x.arc(b.x,b.y,rad,0,6.283);x.stroke();}
+ bursts=bursts.filter(b=>t-b.t0<.6);
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener('pointerdown',e=>{let best=null,bd=1e9;for(const d of drops){const dx=d.x-e.clientX,dy=d.y-e.clientY,dist=dx*dx+dy*dy;if(dist<bd){bd=dist;best=d}}
+ if(best&&bd<130*130){best.lit=true;best.r=4+Math.random()*1.4;best.p=Math.random()*6.28;stars.push(best);bursts.push({x:best.x,y:best.y,t0:t});drops.splice(drops.indexOf(best),1,drop());n++;document.getElementById('n').textContent=n;}});
+</script></body></html>
